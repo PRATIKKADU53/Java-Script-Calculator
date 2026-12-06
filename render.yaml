@@ -1,0 +1,10 @@
+# Render deployment configuration for JavaScript Calculator
+# Static site — no build step required
+
+services:
+  - type: web
+    name: javascript-calculator
+    env: static
+    rootDir: .
+    # index.html is at the root, so publish directory is "."
+    # No build command needed for plain HTML/CSS/JS
