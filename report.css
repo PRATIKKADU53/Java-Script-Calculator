@@ -1,0 +1,13 @@
+/* =========================================
+   Project Report - Stylesheet
+   (Embedded in report.html; this file kept for reference)
+   ========================================= */
+
+/* All report styles are defined inline in report.html for portability. */
+
+/* Print-friendly tweaks */
+@media print {
+    body { background: #fff; padding: 0; }
+    .report-container { box-shadow: none; border-radius: 0; }
+    .screenshot-frame { border-style: solid; break-inside: avoid; }
+}

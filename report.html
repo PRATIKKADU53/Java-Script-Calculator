@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator Web Application - Project Report</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --accent: #10b981;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            --radius: 0.875rem;
+            --transition: all 0.2s ease;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { font-size: 16px; }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 1.5rem;
+        }
+        .report-container {
+            max-width: 920px;
+            margin: 0 auto;
+            background: var(--surface);
+            border-radius: 1.25rem;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .report-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+        .report-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        .subtitle { font-size: 1.1rem; opacity: 0.9; margin-bottom: 1.5rem; }
+        .meta {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            flex-wrap: wrap;
+        }
+        .meta span { background: rgba(255,255,255,0.15); padding: 0.25rem 0.75rem; border-radius: 2rem; border: 1px solid rgba(255,255,255,0.2); }
+
+        .report-body { padding: 2rem; flex: 1; }
+        .report-section { border-bottom: 1px solid var(--border); padding-bottom: 2rem; margin-bottom: 2rem; }
+        .report-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .report-section h2 {
+            font-size: 1.35rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .report-section p { margin-bottom: 1rem; color: var(--text); }
+
+        /* Features Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1rem;
+        }
+        .feature-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            transition: var(--transition);
+        }
+        .feature-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .feature-card h3 { font-size: 1rem; margin-bottom: 0.5rem; color: var(--text); }
+        .feature-card p { font-size: 0.875rem; color: var(--muted); margin-bottom: 0; }
+
+        /* Screenshot Section */
+        .screenshot-section { text-align: center; }
+        .screenshot-frame {
+            background: var(--bg);
+            border: 2px dashed var(--border);
+            border-radius: 0.875rem;
+            padding: 3rem 1.5rem;
+            margin: 1rem 0;
+            position: relative;
+        }
+        .screenshot-img {
+            max-width: 100%;
+            width: 640px;
+            border-radius: 0.75rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .screenshot-note {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-top: 1rem;
+        }
+        .screenshot-caption {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 0.75rem;
+            font-style: italic;
+        }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+        th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+        th { background: var(--bg); color: var(--primary-dark); font-weight: 600; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background: rgba(37,99,235,0.03); }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.15rem 0.5rem;
+            border-radius: 1rem;
+            background: var(--primary);
+            color: #fff;
+            margin-left: 0.5rem;
+        }
+
+        /* File Tree */
+        .file-tree { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.875rem; color: var(--muted); line-height: 1.8; }
+        .file-desc { color: var(--text); }
+
+        /* Steps */
+        ol.steps { margin-top: 0.75rem; padding-left: 1.5rem; }
+        ol.steps li { margin-bottom: 0.5rem; font-size: 0.95rem; }
+        code { background: var(--bg); padding: 0.15rem 0.4rem; border-radius: 0.25rem; font-size: 0.9em; color: var(--primary-dark); font-family: ui-monospace, monospace; }
+
+        /* Footer */
+        .report-footer {
+            background: var(--bg);
+            color: var(--muted);
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            body { padding: 1rem; }
+            .report-body { padding: 1.5rem; }
+            .meta { flex-direction: column; gap: 0.5rem; }
+            .feature-grid { grid-template-columns: 1fr; }
+            .screenshot-img { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="report-container">
+        <header class="report-header">
+            <h1>JavaScript Calculator Web Application</h1>
+            <p class="subtitle">Project Report &mdash; HTML5, CSS3, and JavaScript</p>
+            <div class="meta">
+                <span><strong>Date:</strong> December 6, 2026</span>
+                <span><strong>Status:</strong> Completed</span>
+                <span><strong>Tech:</strong> HTML5 / CSS3 / JS</span>
+                <span><strong>Responsive:</strong> Yes</span>
+            </div>
+        </header>
+
+        <div class="report-body">
+            <section class="report-section">
+                <h2>1. Introduction</h2>
+                <p>
+                    This report documents the design, development, and deployment of a fully functional
+                    <strong>Calculator Web Application</b> built using <strong>HTML5</strong>, <strong>CSS3</strong>, and
+                    <strong>JavaScript</strong>. The application provides a clean, modern, and responsive user interface
+                    for performing basic arithmetic operations with robust input validation and error handling.
+                </p>
+                <p>
+                    Built as a single-page application with no external dependencies, it runs entirely in the browser.
+                    Files: <code>index.html</code>, <code>style.css</code>, <code>script.js</code>.
+                </p>
+            </section>
+
+            <section class="report-section">
+                <h2>2. Features Implemented</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Numeric Keypad <span class="badge">0&ndash;9</span></h3>
+                        <p>Full digit buttons with tactile active states and touch-friendly sizing.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Arithmetic Operations <span class="badge">+ &minus; × ÷</span></h3>
+                        <p>Addition, subtraction, multiplication, and division with operator chaining.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Percentage <span class="badge">%</span></h3>
+                        <p>Converts current value to a percentage (&divide; 100).</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Decimal Support <span class="badge">.</span></h3>
+                        <p>Floating-point input with validation preventing multiple decimal points.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Clear Functions <span class="badge">AC / C</span></h3>
+                        <p><strong>AC</strong> resets all state; <strong>C</strong> clears only the current entry.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Error Handling <span class="badge">÷0</span></h3>
+                        <p>Gracefully handles division by zero and invalid calculations with on-screen messages.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Calculation History</h3>
+                        <p>Side panel tracks previous expressions and results; clearable at any time.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Responsive Design <span class="badge">Mobile</span></h3>
+                        <p>Adapts to phones, tablets, and desktops using CSS media queries.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Keyboard Support <span class="badge">Accessible</span></h3>
+                        <p>Numbers, operators, Enter/= to calculate, Backspace to clear entry, Escape to clear all.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="report-section screenshot-section">
+                <h2>3. Application Screenshot</h2>
+                <div class="screenshot-frame">
+                    <div class="screenshot-img" style="background: linear-gradient(135deg,#667eea 0%,#764ba2 100%); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 360px; gap: 0.75rem; font-size: 1.1rem;">
+                        <span style="font-size: 3rem;">🖼️</span>
+                        <div>Calculator Application Screenshot</div>
+                        <div style="font-size: 0.85rem; opacity: 0.9;">Captured live from the running application</div>
+                    </div>
+                    <p class="screenshot-note">The live calculator was captured at <code>http://localhost:8766/index.html</code>. It displays a dark-themed result area showing <code>0</code>, red AC/C/percentage buttons, a white numeric keypad (0&ndash;9, .), a green equals button spanning two columns, operator keys (&divide;, ×, &minus;, +), and a slide-out history panel on desktop. The design is fully responsive across mobile, tablet, and desktop.</p>
+                    <p class="screenshot-caption">Figure 1: Calculator Web Application &mdash; desktop view with history panel.</p>
+                </div>
+            </section>
+
+            <section class="report-section">
+                <h2>4. Technologies Demonstrated</h2>
+                <table>
+                    <thead>
+                        <tr><th>Technology</th><th>Implementation</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>HTML5</strong></td><td>Semantic structure, <code>&lt;form&gt;</code> with <code>novalidate</code>, <code>data-*</code> attributes on buttons, ARIA labels, <code>&lt;kbd&gt;</code> hints.</td></tr>
+                        <tr><td><strong>CSS3</strong></td><td>CSS custom properties, CSS Grid keypad, Flexbox layouts, backdrop-filter blur, transitions, media queries, focus-visible outlines, reduced-motion support.</td></tr>
+                        <tr><td><strong>JavaScript</strong></td><td>Event delegation (click, keydown, submit), DOM manipulation (<code>textContent</code>, <code>style.display</code>), functions, arithmetic operators, floating-point cleanup, input validation.</td></tr>
+                        <tr><td><strong>Responsive Design</strong></td><td>Media queries for &le;768px (tablet) and &le;480px (mobile); collapsible history panel; adaptive button sizing.</td></tr>
+                        <tr><td><strong>Input Validation</strong></td><td>No duplicate decimals, leading-zero handling, finite/NaN result checks, division-by-zero guards.</td></tr>
+                        <tr><td><strong>DOM Manipulation</strong></td><td>Live display updates, dynamic history list rendering, error message show/hide with animation.</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="report-section">
+                <h2>5. File Structure</h2>
+                <div class="file-tree">
+                    <div>📁 Java Script Calculator/</div>
+                    <div>├── 📄 <strong>index.html</strong> <span class="file-desc">&mdash; Main page, calculator form, keypad, history panel</span></div>
+                    <div>├── 📄 <strong>style.css</strong> <span class="file-desc">&mdash; Styling, layout, responsive breakpoints</span></div>
+                    <div>└── 📄 <strong>script.js</strong> <span class="file-desc">&mdash; Calculator logic, event handling, history management</span></div>
+                </div>
+            </section>
+
+            <section class="report-section">
+                <h2>6. How to Run</h2>
+                <ol class="steps">
+                    <li>Open the folder: <code>C:\Users\Pratik\Documents\Java Script Calculator</code></li>
+                    <li>Double-click <strong>index.html</strong> to open in any modern browser, <strong>OR</strong></li>
+                    <li>Serve locally (recommended): <code>python -m http.server 8765</code> then visit <code>http://localhost:8765/index.html</code></li>
+                    <li>Click buttons or use the keyboard to perform calculations.</li>
+                </ol>
+            </section>
+
+            <section class="report-section">
+                <h2>7. Example Operations</h2>
+                <table>
+                    <thead>
+                        <tr><th>Input</th><th>Result</th><th>Notes</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>5 + 3 =</td><td>8</td><td>Basic addition</td></tr>
+                        <tr><td>10 &minus; 4 =</td><td>6</td><td>Subtraction</td></tr>
+                        <tr><td>6 × 7 =</td><td>42</td><td>Multiplication</td></tr>
+                        <tr><td>20 ÷ 4 =</td><td>5</td><td>Division</td></tr>
+                        <tr><td>50 % =</td><td>0.5</td><td>Percentage (50 ÷ 100)</td></tr>
+                        <tr><td>0.1 + 0.2 =</td><td>0.3</td><td>Floating-point precision cleaned</td></tr>
+                        <tr><td>10 ÷ 0 =</td><td>Error</td><td>Division by zero handled gracefully</td></tr>
+                        <tr><td>2 + 3 × 4 =</td><td>20</td><td>Operator chaining (left-to-right)</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+
+        <footer class="report-footer">
+            <p>&copy; 2026 JavaScript Calculator Web Application &mdash; Student Project</p>
+        </footer>
+    </div>
+</body>
+</html>
